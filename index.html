@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おひとりさま安心サポート法務事務所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;font-size:16px;line-height:1.75;color:var(--text);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+:root{
+  --primary:#1d3d2f;--primary-mid:#2a5540;
+  --accent:#c8853a;--accent-light:#e8a45a;--accent-pale:#fdf0e0;
+  --bg:#faf7f2;--bg-alt:#f0ece4;
+  --text:#1a1a18;--text-light:#5a5a54;--text-muted:#8a8a80;
+  --white:#ffffff;--border:#e0dbd0;
+  --grad-main:linear-gradient(135deg,#1d3d2f 0%,#2a5540 60%,#1b3828 100%);
+  --grad-accent:linear-gradient(135deg,#c8853a 0%,#e8a45a 100%);
+  --sh-sm:0 2px 8px rgba(0,0,0,.06);--sh-md:0 8px 32px rgba(0,0,0,.10);
+  --r:16px;
+}
+.container{max-width:1280px;margin:0 auto;padding:0 80px}
+section{padding:100px 0;position:relative;overflow:hidden}
+h1,h2,h3,h4{font-family:'Noto Serif JP',serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(48px,7vw,100px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,52px);font-weight:700}
+h3{font-size:clamp(18px,1.8vw,24px);font-weight:700}
+.slbl{display:inline-flex;align-items:center;gap:12px;font-family:'Noto Sans JP',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;color:var(--accent);margin-bottom:20px}
+.slbl::before{content:'';display:block;width:32px;height:2px;background:var(--grad-accent);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 36px;border-radius:50px;font-family:'Noto Sans JP',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;border:none;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}
+.btn-amber{background:var(--grad-accent);color:#fff;box-shadow:0 8px 24px rgba(200,133,58,.35)}
+.btn-amber:hover{box-shadow:0 12px 36px rgba(200,133,58,.48)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-line{background:#06C755;color:#fff;box-shadow:0 4px 16px rgba(6,199,85,.3)}
+.btn-line:hover{box-shadow:0 8px 24px rgba(6,199,85,.45)}
+.btn-out{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-out:hover{background:var(--primary);color:#fff}
+.dc{position:absolute;border-radius:50%;pointer-events:none}
+.sec-hd{text-align:center;max-width:680px;margin:0 auto 60px}
+.sec-hd h2{color:var(--primary);margin-bottom:16px}
+.sec-hd p{color:var(--text-light);font-size:17px;line-height:1.85}
+
+/* HEADER */
+.site-hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:72px;padding:0 80px;display:flex;align-items:center;justify-content:space-between;background:rgba(29,61,47,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.hdr-logo{display:flex;align-items:center;gap:12px}
+.logo-svg{width:40px;height:40px;flex-shrink:0}
+.logo-txt{font-family:'Noto Serif JP',serif;font-size:13px;font-weight:700;color:#fff;line-height:1.5}
+.hdr-btns{display:flex;align-items:center;gap:10px}
+.hdr-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:50px;font-size:13px;font-weight:700;font-family:'Noto Sans JP',sans-serif;transition:transform .2s ease,box-shadow .2s ease}
+.hdr-btn:hover{transform:translateY(-2px)}
+.hdr-line-b{background:#06C755;color:#fff}
+.hdr-line-b:hover{box-shadow:0 4px 16px rgba(6,199,85,.4)}
+.hdr-consult-b{background:var(--grad-accent);color:#fff}
+.hdr-consult-b:hover{box-shadow:0 4px 16px rgba(200,133,58,.4)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--grad-main);display:flex;align-items:center;padding-top:72px;overflow:hidden}
+.hero .container{width:100%}
+.hero-grid{display:grid;grid-template-columns:55% 45%;gap:64px;align-items:center;min-height:calc(100vh - 72px);padding:72px 0}
+.hero-lbl{display:inline-flex;align-items:center;gap:10px;font-family:'Noto Sans JP',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.72);margin-bottom:28px;animation:fu .6s ease-out .1s both}
+.hero-lbl::before{content:'';width:22px;height:1px;background:var(--accent)}
+.hero-title{color:#fff;margin-bottom:28px;animation:fu .7s ease-out .3s both}
+.hero-title .em{color:var(--accent-light)}
+.hero-sub{font-size:clamp(15px,1.4vw,18px);color:rgba(255,255,255,.8);line-height:2;max-width:500px;margin-bottom:48px;animation:fu .7s ease-out .5s both}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px;animation:fu .7s ease-out .65s both}
+.hero-trust{display:flex;align-items:center;gap:28px;flex-wrap:wrap;animation:fu .7s ease-out .8s both}
+.ti{display:flex;flex-direction:column;gap:3px}
+.tn{font-family:'Noto Serif JP',serif;font-size:26px;font-weight:900;color:var(--accent-light);line-height:1;font-variant-numeric:tabular-nums}
+.tn sup{font-size:14px;font-weight:700}
+.tl{font-size:11px;color:rgba(255,255,255,.6);font-family:'Noto Sans JP',sans-serif}
+.tsep{width:1px;height:36px;background:rgba(255,255,255,.18);flex-shrink:0}
+.hero-vis{display:flex;align-items:center;justify-content:center;animation:fu .8s ease-out .4s both}
+.hero-img{width:100%;max-width:460px;filter:drop-shadow(0 20px 48px rgba(0,0,0,.28))}
+.hd1{width:520px;height:520px;background:radial-gradient(circle,rgba(200,133,58,.18) 0%,transparent 65%);top:-120px;right:-100px}
+.hd2{width:280px;height:280px;background:radial-gradient(circle,rgba(42,85,64,.55) 0%,transparent 65%);bottom:-60px;left:-60px}
+.hr1{position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid rgba(255,255,255,.05);top:50%;right:-180px;transform:translateY(-50%);pointer-events:none}
+.hr2{position:absolute;width:380px;height:380px;border-radius:50%;border:1px solid rgba(200,133,58,.1);top:50%;right:-60px;transform:translateY(-50%);pointer-events:none}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* CONCERNS */
+.concerns{background:var(--bg)}
+.concerns::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(29,61,47,.045) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cc{background:#fff;border-radius:var(--r);padding:32px 28px;border-left:4px solid var(--accent);box-shadow:var(--sh-sm);transition:transform .2s ease,box-shadow .2s ease}
+.cc:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.ci{width:48px;height:48px;background:var(--accent-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:18px}
+.cc h3{font-family:'Noto Sans JP',sans-serif;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:10px;line-height:1.5}
+.cc p{font-size:14px;color:var(--text-light);line-height:1.75}
+.cc-cta{text-align:center;margin-top:56px}
+.cc-cta p{color:var(--text-light);margin-bottom:20px;font-size:15px}
+
+/* STRENGTHS */
+.strengths{background:var(--bg-alt)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sc{background:#fff;border-radius:var(--r);padding:36px 32px;box-shadow:var(--sh-sm);transition:transform .2s ease,box-shadow .2s ease;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-accent);opacity:0;transition:opacity .2s ease}
+.sc:hover{transform:translateY(-6px);box-shadow:var(--sh-md)}
+.sc:hover::after{opacity:1}
+.sni{position:absolute;top:-16px;right:20px;font-family:'Noto Serif JP',serif;font-size:88px;font-weight:900;color:rgba(29,61,47,.04);line-height:1;pointer-events:none;user-select:none}
+.si{width:56px;height:56px;background:var(--grad-main);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:24px}
+.sc h3{font-family:'Noto Sans JP',sans-serif;font-size:18px;font-weight:700;color:var(--primary);margin-bottom:12px}
+.sc p{font-size:15px;color:var(--text-light);line-height:1.8}
+
+/* SERVICES */
+.services{background:var(--bg)}
+.svcg{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.svcc{background:#fff;border-radius:var(--r);padding:36px;box-shadow:var(--sh-sm);border:1px solid var(--border);display:flex;gap:24px;transition:transform .2s ease,box-shadow .2s ease}
+.svcc:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.svcicon{width:64px;height:64px;flex-shrink:0;background:linear-gradient(135deg,rgba(29,61,47,.08) 0%,rgba(200,133,58,.12) 100%);border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.svctag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-pale);padding:3px 12px;border-radius:50px;margin-bottom:10px;font-family:'Noto Sans JP',sans-serif;letter-spacing:.05em}
+.svcc h3{font-family:'Noto Sans JP',sans-serif;font-size:19px;font-weight:700;color:var(--primary);margin-bottom:10px}
+.svcc p{font-size:15px;color:var(--text-light);line-height:1.8}
+
+/* RESULTS */
+.results{background:var(--primary)}
+.rw{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.results .slbl{color:var(--accent-light)}
+.results .slbl::before{background:var(--accent-light)}
+.results h2{color:#fff;margin-bottom:14px}
+.rsub{color:rgba(255,255,255,.7);font-size:17px;margin-bottom:52px}
+.stl{display:flex;flex-direction:column;gap:36px}
+.sr{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.sb{font-family:'Noto Serif JP',serif;font-size:clamp(56px,7vw,84px);font-weight:900;color:var(--accent-light);line-height:1;font-variant-numeric:tabular-nums}
+.su{font-size:22px;font-weight:700;color:var(--accent-light);font-family:'Noto Serif JP',serif;padding-bottom:6px}
+.sd{font-size:15px;color:rgba(255,255,255,.75);padding-bottom:6px;font-family:'Noto Sans JP',sans-serif}
+.sn{font-size:11px;color:rgba(255,255,255,.4);display:block;margin-top:4px;font-family:'Noto Sans JP',sans-serif}
+.rvis{display:flex;align-items:center;justify-content:center}
+.rimg{width:100%;max-width:400px;opacity:.88}
+.rd1{width:420px;height:420px;background:radial-gradient(circle,rgba(200,133,58,.15) 0%,transparent 65%);top:-120px;left:-80px}
+.rd2{width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 65%);bottom:-60px;right:-40px}
+
+/* PROCESS */
+.process{background:var(--bg)}
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:72px}
+.ps::before{content:'';position:absolute;top:31px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-light));z-index:0}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;position:relative;z-index:1}
+.spc{width:64px;height:64px;background:var(--grad-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:20px;font-weight:900;color:#fff;margin-bottom:24px;box-shadow:0 4px 16px rgba(200,133,58,.38)}
+.step h3{font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:700;color:var(--primary);margin-bottom:10px}
+.step p{font-size:14px;color:var(--text-light);line-height:1.75}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--bg-alt)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tc{background:#fff;border-radius:var(--r);padding:36px;box-shadow:var(--sh-sm);position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.tc:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.tq{font-family:'Noto Serif JP',serif;font-size:72px;font-weight:900;color:var(--accent);opacity:.18;line-height:.8;position:absolute;top:22px;left:26px;pointer-events:none;user-select:none}
+.tstars{display:flex;gap:3px;color:var(--accent);margin-bottom:16px;padding-top:36px}
+.ttxt{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:28px}
+.tper{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding-top:18px}
+.tav{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.tname{font-size:15px;font-weight:700;color:var(--primary);font-family:'Noto Sans JP',sans-serif}
+.tmeta{font-size:12px;color:var(--text-muted);font-family:'Noto Sans JP',sans-serif}
+
+/* PRICING */
+.pricing{background:var(--bg)}
+.pcg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.pc{background:#fff;border-radius:var(--r);padding:40px 32px;box-shadow:var(--sh-sm);border:2px solid var(--border);position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.pc.feat{border-color:var(--primary);box-shadow:0 12px 48px rgba(29,61,47,.18);transform:translateY(-10px)}
+.pc.feat:hover{transform:translateY(-14px)}
+.rec-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad-accent);color:#fff;font-size:11px;font-weight:700;font-family:'Noto Sans JP',sans-serif;padding:5px 22px;border-radius:50px;white-space:nowrap;letter-spacing:.08em}
+.ptag{font-family:'Noto Sans JP',sans-serif;font-size:12px;font-weight:700;color:var(--text-muted);letter-spacing:.12em;margin-bottom:8px}
+.pname{font-family:'Noto Serif JP',serif;font-size:24px;font-weight:700;color:var(--primary);margin-bottom:12px}
+.pdesc{font-size:14px;color:var(--text-light);line-height:1.75;margin-bottom:28px}
+.pfl{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:32px}
+.pfi{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);font-family:'Noto Sans JP',sans-serif}
+.pfi.off{color:var(--text-muted)}
+.pck{color:var(--accent);flex-shrink:0;margin-top:1px}
+.pda{color:#ccc;flex-shrink:0;margin-top:1px}
+.pbtn{display:block;width:100%;text-align:center;padding:15px;border-radius:50px;font-family:'Noto Sans JP',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.pbtn-s{background:var(--grad-main);color:#fff;box-shadow:0 4px 18px rgba(29,61,47,.25)}
+.pbtn-s:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(29,61,47,.32)}
+.pbtn-o{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.pbtn-o:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.pnote{text-align:center;margin-top:36px;font-size:13px;color:var(--text-muted)}
+
+/* FAQ */
+.faq{background:var(--bg-alt)}
+.flist{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.fi{background:#fff;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh-sm);overflow:hidden}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.fq{display:flex;align-items:center;gap:16px;padding:22px 28px;cursor:pointer;user-select:none;transition:background .15s ease}
+.fq:hover{background:var(--bg)}
+.fqm{width:34px;height:34px;flex-shrink:0;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:15px;font-weight:700;color:#fff}
+.fqt{flex:1;font-size:16px;font-weight:700;color:var(--primary);font-family:'Noto Sans JP',sans-serif}
+.fchev{color:var(--accent);flex-shrink:0;transition:transform .25s ease}
+details[open] .fchev{transform:rotate(180deg)}
+.fa{padding:0 28px 22px 78px;font-size:15px;color:var(--text-light);line-height:1.9;border-top:1px solid var(--border);padding-top:18px}
+
+/* FINAL CTA */
+.final{background:var(--primary);text-align:center}
+.fin{max-width:700px;margin:0 auto;position:relative;z-index:2}
+.final h2{color:#fff;margin-bottom:22px}
+.fsub{font-size:18px;color:rgba(255,255,255,.78);margin-bottom:48px;line-height:1.9}
+.fbtns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.ftrust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;padding-top:32px;border-top:1px solid rgba(255,255,255,.14)}
+.fti{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.62);font-family:'Noto Sans JP',sans-serif}
+.fti::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.fd1{width:480px;height:480px;background:radial-gradient(circle,rgba(200,133,58,.16) 0%,transparent 65%);top:-160px;right:-120px}
+.fd2{width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 65%);bottom:-80px;left:-80px}
+
+/* FOOTER */
+.site-ftr{background:#0f2318;color:rgba(255,255,255,.68);padding:56px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.fblogo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.fname{font-family:'Noto Serif JP',serif;font-size:14px;font-weight:700;color:#fff;line-height:1.5}
+.ftag{font-size:13px;line-height:1.8}
+.fsec h4{font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:14px;letter-spacing:.06em}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:8px}
+.flinks a{font-size:13px;transition:color .2s ease}
+.flinks a:hover{color:var(--accent-light)}
+.finfo{font-size:13px;line-height:2.1}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;text-align:center;font-size:12px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{padding:0 20px}
+  section{padding:64px 0}
+  h1{font-size:clamp(34px,10vw,48px)!important}
+  h2{font-size:clamp(26px,7vw,36px)!important}
+  h3{font-size:17px!important}
+  .site-hdr{padding:0 20px;height:64px}
+  .hdr-consult-b{display:none}
+  .logo-txt{font-size:11px}
+  .hero-grid{grid-template-columns:1fr!important;gap:0!important;padding:48px 0 56px;min-height:unset}
+  .hero-vis{display:none}
+  .hero-trust{gap:16px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%;justify-content:center;min-height:52px}
+  .cg{grid-template-columns:1fr!important}
+  .sg{grid-template-columns:1fr!important}
+  .svcg{grid-template-columns:1fr!important}
+  .svcc{flex-direction:column}
+  .rw{grid-template-columns:1fr!important;gap:40px!important}
+  .rvis{display:none}
+  .sb{font-size:clamp(48px,14vw,72px)}
+  .ps{grid-template-columns:1fr!important;gap:40px}
+  .ps::before{display:none}
+  .tg{grid-template-columns:1fr!important}
+  .pcg{grid-template-columns:1fr!important;gap:24px!important}
+  .pc.feat{transform:none}
+  .pc.feat:hover{transform:translateY(-4px)}
+  .fa{padding-left:28px}
+  .fbtns{flex-direction:column;align-items:center}
+  .fbtns .btn{width:100%;max-width:340px;justify-content:center}
+  .fgrid{grid-template-columns:1fr!important;gap:28px}
+  img{max-width:100%;height:auto}
+  .btn{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-hdr">
+  <div class="hdr-logo">
+    <svg class="logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="20" fill="#2a5540"/>
+      <circle cx="20" cy="20" r="16" fill="none" stroke="#c8853a" stroke-width="1.5"/>
+      <text x="20" y="26.5" text-anchor="middle" fill="white" font-size="17" font-weight="900" font-family="serif">安</text>
+    </svg>
+    <div class="logo-txt">おひとりさま安心<br>サポート法務事務所</div>
+  </div>
+  <div class="hdr-btns">
+    <a href="#" class="hdr-btn hdr-line-b">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24,10.314C24,4.943,18.615.572,12,.572S0,4.943,0,10.314c0,4.811,4.27,8.842,10.035,9.608.391.082.923.258,1.058.59.12.301.079.766.038,1.08l-.164,1.02c-.045.301-.24,1.186,1.049.645,1.291-.539,6.916-4.078,9.436-6.975C23.176,14.393,24,12.458,24,10.314"/></svg>
+      LINEで相談
+    </a>
+    <a href="#" class="hdr-btn hdr-consult-b">無料相談を予約</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="dc hd1"></div><div class="dc hd2"></div>
+  <div class="hr1"></div><div class="hr2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-lbl">行政書士・司法書士によるおひとり様専門サポート</p>
+        <h1 class="hero-title">おひとりでも、<br><span class="em">安心できる。</span></h1>
+        <p class="hero-sub">身寄りのない方の老後・終活を、<br>行政書士・司法書士が一貫してサポート。<br>遺言・任意後見・死後事務委任まで、<br>あなたの「もしも」に寄り添います。</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-amber">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+            無料相談を予約する
+          </a>
+          <a href="#" class="btn btn-line">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24,10.314C24,4.943,18.615.572,12,.572S0,4.943,0,10.314c0,4.811,4.27,8.842,10.035,9.608.391.082.923.258,1.058.59.12.301.079.766.038,1.08l-.164,1.02c-.045.301-.24,1.186,1.049.645,1.291-.539,6.916-4.078,9.436-6.975C23.176,14.393,24,12.458,24,10.314"/></svg>
+            LINEで相談する
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="ti"><span class="tn">500<sup>件</sup></span><span class="tl">累計相談件数 ※仮</span></div>
+          <div class="tsep"></div>
+          <div class="ti"><span class="tn">15<sup>年</sup></span><span class="tl">専門実績 ※仮</span></div>
+          <div class="tsep"></div>
+          <div class="ti"><span class="tn" style="font-size:20px">初回無料</span><span class="tl">何度でも相談OK</span></div>
+        </div>
+      </div>
+      <div class="hero-vis">
+        <img class="hero-img" src="https://cdn.jsdelivr.net/npm/undraw-svg@1.0.0/svgs/agreement.svg" alt="専門家と安心して相談" width="460" height="360" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCERNS -->
+<section class="concerns">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 01</div>
+      <h2>こんなお悩みを、<br>一人で抱えていませんか？</h2>
+      <p>老後のことを誰かに相談したくても、どこに頼めばいいかわからない。<br>そんな不安を、私たちは毎日のように耳にしています。</p>
+    </div>
+    <div class="cg">
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,168a12,12,0,1,1,12-12A12,12,0,0,1,128,192Zm8-48.72V144a8,8,0,0,1-16,0v-8a8,8,0,0,1,8-8,28,28,0,1,0-28-28,8,8,0,0,1-16,0,44,44,0,1,1,52,43.28Z"/></svg></div><h3>老後のことを誰に相談すればいいかわからない</h3><p>子どもがいないため、法的な手続きや老後の備えを何から始めればよいか見当がつかない</p></div>
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M236.8,188.09,149.35,36.22a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/></svg></div><h3>倒れたとき・認知症になったとき、誰が助けてくれるか不安</h3><p>判断能力が低下したとき、財産を守り日常生活をサポートしてくれる人がいるか心配</p></div>
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></div><h3>亡くなった後の手続きを頼める人がいない</h3><p>葬儀・火葬・役所への届出・遺品整理まで、死後のすべてを任せられる人がいない</p></div>
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg></div><h3>遺言書を書くべきとわかっているが、どこに頼めばいいかわからない</h3><p>「書かなければ」とは思っているが、費用・手続き・相談先が不明なまま後回しにしてしまっている</p></div>
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,103.41,23.84,20.6,47.27,27.31,48.29,27.59a8,8,0,0,0,5.56,0c1-.28,24.45-7,48.29-27.59C201.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Z"/></svg></div><h3>財産や身の回りのことを信頼できる専門家に任せたい</h3><p>コツコツ積み上げた財産を守り、適切に使っていくために、頼れる専門家を探している</p></div>
+      <div class="cc"><div class="ci"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Z"/></svg></div><h3>何から相談すればいいかわからず、一人で抱え込んでいる</h3><p>「専門家に相談するほどじゃないかも」と思ってしまい、なかなか一歩を踏み出せずにいる</p></div>
+    </div>
+    <div class="cc-cta">
+      <p>一つでも当てはまったら、まずは無料でご相談ください。</p>
+      <a href="#" class="btn btn-out">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+        無料相談を予約する（初回無料）
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="strengths">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 02</div>
+      <h2>「安心して任せられる」<br>理由が、あります。</h2>
+      <p>おひとり様・身寄りのない方に特化した専門事務所だからこそ、できることがあります。</p>
+    </div>
+    <div class="sg">
+      <div class="sc"><div class="sni">01</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg></div><h3>身寄りがなくてもすべて対応</h3><p>ご家族がいなくても、老後から死後まで私たちがサポートします。おひとり様のご相談が多く、豊富なノウハウがあります。</p></div>
+      <div class="sc"><div class="sni">02</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,103.41,23.84,20.6,47.27,27.31,48.29,27.59a8,8,0,0,0,5.56,0c1-.28,24.45-7,48.29-27.59C201.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Z"/></svg></div><h3>認知症になっても安心</h3><p>事前に任意後見契約を結んでおけば、判断能力が低下しても継続してお守りします。「元気なうちに備える」が最大の安心です。</p></div>
+      <div class="sc"><div class="sni">03</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M240,94c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,220.66,16,164,16,94A62.07,62.07,0,0,1,78,32c20.65,0,38.73,8.88,50,23.89C139.27,40.88,157.35,32,178,32A62.07,62.07,0,0,1,240,94Z"/></svg></div><h3>死後の手続きまで一貫対応</h3><p>葬儀・火葬・役所・遺品整理まで、亡くなった後のことも事前に取り決めておけます。全部まとめてお任せいただけます。</p></div>
+      <div class="sc"><div class="sni">04</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></div><h3>法的に有効な書類を作成</h3><p>専門家が作る遺言書・契約書は法的に確実です。自己流の書類では無効になるケースも。プロに任せることで意思を確実に残せます。</p></div>
+      <div class="sc"><div class="sni">05</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></svg></div><h3>初回無料・何度でも相談OK</h3><p>「まだ決めていない」でも大丈夫。初回相談は無料で、納得いくまで何度でもご相談いただけます。急かすことは一切ありません。</p></div>
+      <div class="sc"><div class="sni">06</div><div class="si"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg></div><h3>行政書士＋司法書士のダブル体制</h3><p>手続きの種類に応じて最適な専門家が対応します。窓口は一本化されているので、たらい回しに遭う心配はありません。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 03</div>
+      <h2>4つの柱で、<br>あなたの老後を守ります。</h2>
+    </div>
+    <div class="svcg">
+      <div class="svcc"><div class="svcicon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.58,27.65,38.41C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.33c18.83-18.83,27.3-37.62,27.65-38.41A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg></div><div><div class="svctag">見守り・財産管理</div><h3>見守り・財産管理委任契約</h3><p>定期的なご連絡と日常の財産管理をお任せいただく契約。認知症になる前から備えられます。月1回の電話確認から始められます。</p></div></div>
+      <div class="svcc"><div class="svcicon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,103.41,23.84,20.6,47.27,27.31,48.29,27.59a8,8,0,0,0,5.56,0c1-.28,24.45-7,48.29-27.59C201.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Z"/></svg></div><div><div class="svctag">認知症対策</div><h3>任意後見契約</h3><p>認知症・判断能力の低下に備え、後見人を事前に指定する契約。家庭裁判所が関与するため安心・確実です。今のうちに備えましょう。</p></div></div>
+      <div class="svcc"><div class="svcicon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg></div><div><div class="svctag">遺言・相続</div><h3>遺言書作成（公正証書遺言）</h3><p>あなたの意思を法的に有効な形で残します。財産の行き先を確実に決めておくことで、トラブルを防ぎ、大切な人を守れます。</p></div></div>
+      <div class="svcc"><div class="svcicon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor"><path d="M240,94c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,220.66,16,164,16,94A62.07,62.07,0,0,1,78,32c20.65,0,38.73,8.88,50,23.89C139.27,40.88,157.35,32,178,32A62.07,62.07,0,0,1,240,94Z"/></svg></div><div><div class="svctag">死後事務</div><h3>死後事務委任契約</h3><p>葬儀・火葬・役所への届出・遺品整理・デジタルデータの処理まで、亡くなった後のすべてを代行。「後のことは全部お任せ」にできます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="dc rd1"></div><div class="dc rd2"></div>
+  <div class="container">
+    <div class="rw">
+      <div>
+        <div class="slbl">SECTION 04</div>
+        <h2>数字で見る、<br>私たちの実績。</h2>
+        <p class="rsub">おひとり様・身寄りのない方のご相談を、長年にわたって受けてきました。</p>
+        <div class="stl">
+          <div class="sr"><span class="sb">500</span><span class="su">件以上</span><span class="sd">累計相談件数<span class="sn">※仮の数字です。実績に差し替えてください</span></span></div>
+          <div class="sr"><span class="sb">15</span><span class="su">年</span><span class="sd">おひとり様専門の実績<span class="sn">※仮の数字です</span></span></div>
+          <div class="sr"><span class="sb">98</span><span class="su">%</span><span class="sd">ご依頼者様の満足度<span class="sn">※仮の数字です</span></span></div>
+        </div>
+      </div>
+      <div class="rvis">
+        <img class="rimg" src="https://cdn.jsdelivr.net/npm/undraw-svg@1.0.0/svgs/growth-analytics.svg" alt="実績" width="400" height="300" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 05</div>
+      <h2>相談から安心まで、<br>4つのステップ。</h2>
+      <p>「何から話せばいいかわからない」でも大丈夫。<br>まず一言、話しかけるだけで始められます。</p>
+    </div>
+    <div class="ps">
+      <div class="step"><div class="spc">1</div><div><h3>まずは無料相談</h3><p>LINE・電話・オンラインどれでもOK。現在のお悩みをそのままお話しください。</p></div></div>
+      <div class="step"><div class="spc">2</div><div><h3>状況の確認・ご提案</h3><p>ご状況に合ったサービスの組み合わせをわかりやすくご説明。急かしません。</p></div></div>
+      <div class="step"><div class="spc">3</div><div><h3>契約内容のご確認</h3><p>納得いくまで内容を一緒に確認します。一度決めた内容も見直せます。</p></div></div>
+      <div class="step"><div class="spc">4</div><div><h3>契約〜継続サポート</h3><p>契約後も定期的にご連絡します。「その後どうですか？」を続けるのが私たちの仕事です。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 06</div>
+      <h2>ご依頼いただいた方の声</h2>
+      <p>⚠️ 以下はAIが作成した仮のお客様の声です。実在の方の声に差し替えてください。</p>
+    </div>
+    <div class="tg">
+      <div class="tc"><div class="tq">"</div><div class="tstars"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg></div><p class="ttxt">子どもがいないので、死後のことが長年の不安でした。先生に相談して、葬儀から遺品整理まで全部お任せできる契約を結べて、本当に気持ちが楽になりました。何より、何度でも相談に乗っていただけるのが安心です。</p><div class="tper"><img class="tav" src="https://i.pravatar.cc/104?u=ohitori1" alt="田中様" width="52" height="52" loading="lazy"><div><div class="tname">田中 幸子 様（仮）</div><div class="tmeta">67歳・おひとり暮らし・死後事務委任契約</div></div></div></div>
+      <div class="tc"><div class="tq">"</div><div class="tstars"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg></div><p class="ttxt">認知症になったらどうしようとずっと心配でした。任意後見契約を結んでから、老後の備えができたという安心感があります。難しい言葉を使わずに丁寧に説明してくださるので、すごく信頼できます。</p><div class="tper"><img class="tav" src="https://i.pravatar.cc/104?u=ohitori2" alt="佐藤様" width="52" height="52" loading="lazy"><div><div class="tname">佐藤 正男 様（仮）</div><div class="tmeta">72歳・配偶者と死別・任意後見契約</div></div></div></div>
+      <div class="tc"><div class="tq">"</div><div class="tstars"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor"><path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34l13.49-58.54-45.11-39.42a16,16,0,0,1,9.12-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L191,82.61l59.44,5.15a16,16,0,0,1,9.11,28.06Z"/></svg></div><p class="ttxt">夫婦ふたりで老後をどう乗り越えるか話し合っていて、こちらに相談しました。遺言書と死後事務委任を一緒に準備できて、お互いに安心できました。「どちらが先に逝っても大丈夫」という気持ちになれました。</p><div class="tper"><img class="tav" src="https://i.pravatar.cc/104?u=ohitori3" alt="木村様" width="52" height="52" loading="lazy"><div><div class="tname">木村 様ご夫妻（仮）</div><div class="tmeta">65歳・子どもなし夫婦・遺言書＋死後事務委任</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 07</div>
+      <h2>明瞭な料金で、<br>安心してご依頼いただけます。</h2>
+      <p>費用は初回相談後に個別にご案内します。まずは無料相談でご状況をお聞かせください。</p>
+    </div>
+    <div class="pcg">
+      <div class="pc">
+        <div class="ptag">PLAN 01</div><div class="pname">遺言書プラン</div>
+        <p class="pdesc">まず遺言書だけ準備したい方に。大切な意思を法的に確実な形で残します。</p>
+        <ul class="pfl">
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>初回相談（無料）</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>遺言書作成（公正証書）</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>内容確認・見直し相談</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>遺言執行者の指定サポート</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>アフターフォロー1年</li>
+          <li class="pfi off"><span class="pda">—</span>死後事務委任契約</li>
+          <li class="pfi off"><span class="pda">—</span>任意後見契約</li>
+        </ul>
+        <a href="#" class="pbtn pbtn-o">無料相談を予約する</a>
+      </div>
+      <div class="pc feat">
+        <div class="rec-badge">★ もっとも選ばれています</div>
+        <div class="ptag">PLAN 02</div><div class="pname">安心セットプラン</div>
+        <p class="pdesc">遺言書と死後事務をセットに。亡くなった後のすべてをお任せいただけます。</p>
+        <ul class="pfl">
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>初回相談（無料）</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>遺言書作成（公正証書）</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>死後事務委任契約</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>葬儀・火葬の手配代行</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>役所への届出代行</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>遺品整理の調整</li>
+          <li class="pfi off"><span class="pda">—</span>任意後見契約</li>
+        </ul>
+        <a href="#" class="pbtn pbtn-s">無料相談を予約する</a>
+      </div>
+      <div class="pc">
+        <div class="ptag">PLAN 03</div><div class="pname">フルサポートプラン</div>
+        <p class="pdesc">認知症対策から死後まで、すべてを一括してお任せいただける最上位プランです。</p>
+        <ul class="pfl">
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>安心セットプランすべて</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>任意後見契約</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>財産管理委任契約</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>定期連絡・見守りサービス</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>医療・介護の意思確認書作成</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>緊急時サポート体制</li>
+          <li class="pfi"><span class="pck"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span>優先サポート対応</li>
+        </ul>
+        <a href="#" class="pbtn pbtn-o">無料相談を予約する</a>
+      </div>
+    </div>
+    <p class="pnote">※ 料金は初回相談後に個別にご案内します。費用にご納得いただいてから進めます。</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="slbl">SECTION 08</div>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="flist">
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">費用はいくらかかりますか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">サービスの組み合わせや内容によって異なります。初回相談（無料）でご状況をお聞きし、わかりやすい見積もりをご提示します。費用にご納得いただいてから進めますので、ご安心ください。</div></details></div>
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">相談だけでも大丈夫ですか？契約しないといけませんか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">もちろんです。相談だけでもまったく問題ありません。「話を聞いてみたい」「どんなサービスか知りたい」だけでもお気軽にどうぞ。無理に契約をすすめることは一切ありません。</div></details></div>
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">遠方でも対応できますか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">はい、オンライン相談（Zoom等）に対応しています。全国どちらからでもご相談いただけます。まずはLINEやお電話でお気軽にご連絡ください。</div></details></div>
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">認知症が進んでからでも依頼できますか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">任意後見契約は、判断能力がある間に結ぶ必要があります。「まだ大丈夫」と思っている今のうちにご相談いただくことを強くおすすめします。</div></details></div>
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">契約後に内容を変更することはできますか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">はい、状況の変化に合わせて内容を見直すことができます。どんな変化があってもご相談ください。ご安心ください。</div></details></div>
+      <div class="fi"><details><summary class="fq"><span class="fqm">Q</span><span class="fqt">行政書士と司法書士、どちらに相談すればいいですか？</span><svg class="fchev" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></summary><div class="fa">初回相談でお悩みをお聞きした上で、最適な担当者がご対応します。どちらにご連絡いただいても大丈夫です。窓口は一本化されています。</div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="dc fd1"></div><div class="dc fd2"></div>
+  <div class="container">
+    <div class="fin">
+      <div class="slbl" style="justify-content:center">CONTACT</div>
+      <h2>今日から、<br>一人で抱えなくていい。</h2>
+      <p class="fsub">初回相談は無料。何度でも相談できます。<br>まずは「どんなことを相談できるの？」という<br>一歩から始めましょう。</p>
+      <div class="fbtns">
+        <a href="#" class="btn btn-amber" style="font-size:17px;padding:20px 44px"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>無料相談を予約する</a>
+        <a href="#" class="btn btn-line" style="font-size:17px;padding:20px 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24,10.314C24,4.943,18.615.572,12,.572S0,4.943,0,10.314c0,4.811,4.27,8.842,10.035,9.608.391.082.923.258,1.058.59.12.301.079.766.038,1.08l-.164,1.02c-.045.301-.24,1.186,1.049.645,1.291-.539,6.916-4.078,9.436-6.975C23.176,14.393,24,12.458,24,10.314"/></svg>LINEで相談する</a>
+      </div>
+      <div class="ftrust">
+        <span class="fti">累計相談件数 500件以上 ※仮</span>
+        <span class="fti">専門実績 15年 ※仮</span>
+        <span class="fti">初回相談 無料</span>
+        <span class="fti">何度でも相談OK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-ftr">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <div class="fblogo">
+          <svg width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#2a5540"/><circle cx="20" cy="20" r="16" fill="none" stroke="#c8853a" stroke-width="1.5"/><text x="20" y="26.5" text-anchor="middle" fill="white" font-size="17" font-weight="900" font-family="serif">安</text></svg>
+          <div class="fname">おひとりさま安心<br>サポート法務事務所</div>
+        </div>
+        <p class="ftag">身寄りのない方・おひとり様の<br>老後・終活を専門家が一貫サポート。<br>行政書士・司法書士のダブル体制。</p>
+      </div>
+      <div class="fsec">
+        <h4>サービス</h4>
+        <ul class="flinks">
+          <li><a href="#">見守り・財産管理委任契約</a></li>
+          <li><a href="#">任意後見契約</a></li>
+          <li><a href="#">遺言書作成</a></li>
+          <li><a href="#">死後事務委任契約</a></li>
+        </ul>
+      </div>
+      <div class="fsec">
+        <h4>お問い合わせ</h4>
+        <div class="finfo">
+          <p>〒XXX-XXXX 東京都○○区○○1-2-3</p>
+          <p>TEL: 0X-XXXX-XXXX</p>
+          <p>平日 9:00〜18:00</p>
+        </div>
+      </div>
+    </div>
+    <div class="fbot"><p>© 2025 おひとりさま安心サポート法務事務所. All Rights Reserved.</p></div>
+  </div>
+</footer>
+</body>
+</html>
